@@ -1,1 +1,352 @@
-[]
+[
+  {
+    "id": "rhk-01",
+    "number": 1,
+    "name": "ブラック",
+    "hex": "#12201f",
+    "rarity": "N"
+  },
+  {
+    "id": "rhk-02",
+    "number": 2,
+    "name": "ブラウン",
+    "hex": "#382522",
+    "rarity": "N"
+  },
+  {
+    "id": "rhk-03",
+    "number": 3,
+    "name": "トフィークランチ",
+    "hex": "#783c2c",
+    "rarity": "N"
+  },
+  {
+    "id": "rhk-04",
+    "number": 4,
+    "name": "ジェントルマン",
+    "hex": "#c49a68",
+    "rarity": "N"
+  },
+  {
+    "id": "rhk-05",
+    "number": 5,
+    "name": "ベージュ",
+    "hex": "#ead8a7",
+    "rarity": "N"
+  },
+  {
+    "id": "rhk-06",
+    "number": 6,
+    "name": "ホワイテストホワイト",
+    "hex": "#f5f2ea",
+    "rarity": "N"
+  },
+  {
+    "id": "rhk-07",
+    "number": 7,
+    "name": "マヤ",
+    "hex": "#381d2c",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-08",
+    "number": 8,
+    "name": "スウィートライチ",
+    "hex": "#7b182c",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-09",
+    "number": 9,
+    "name": "ロッキンレッド",
+    "hex": "#cb142c",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-10",
+    "number": 10,
+    "name": "チェリーパイ",
+    "hex": "#ed174c",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-11",
+    "number": 11,
+    "name": "ピンクチュチュ",
+    "hex": "#e94a9c",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-12",
+    "number": 12,
+    "name": "バレリーナ",
+    "hex": "#e78ba1",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-13",
+    "number": 13,
+    "name": "ドールハウス",
+    "hex": "#e99172",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-14",
+    "number": 14,
+    "name": "ピンクパール",
+    "hex": "#f0b1b1",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-15",
+    "number": 15,
+    "name": "ドラゴンファイヤー",
+    "hex": "#e82828",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-16",
+    "number": 16,
+    "name": "オレンジゼスト",
+    "hex": "#ec5524",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-17",
+    "number": 17,
+    "name": "サニーサイドアップ",
+    "hex": "#f3a914",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-18",
+    "number": 18,
+    "name": "ライトバルブ",
+    "hex": "#f3d221",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-19",
+    "number": 19,
+    "name": "ダンデライオンワイン",
+    "hex": "#f1d47a",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-20",
+    "number": 20,
+    "name": "レモンタルト",
+    "hex": "#dbe43a",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-21",
+    "number": 21,
+    "name": "ライツアウト",
+    "hex": "#112a3a",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-22",
+    "number": 22,
+    "name": "サファイア",
+    "hex": "#123974",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-23",
+    "number": 23,
+    "name": "トゥルース",
+    "hex": "#11689f",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-24",
+    "number": 24,
+    "name": "ミッドナイトスカイ",
+    "hex": "#124458",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-25",
+    "number": 25,
+    "name": "アマルフィコースト",
+    "hex": "#1488ae",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-26",
+    "number": 26,
+    "name": "ブルーバード",
+    "hex": "#21a8c2",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-27",
+    "number": 27,
+    "name": "ピーコックグリーン",
+    "hex": "#07545b",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-28",
+    "number": 28,
+    "name": "ターコイズ",
+    "hex": "#138a82",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-29",
+    "number": 29,
+    "name": "マルーンド",
+    "hex": "#55ab9e",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-30",
+    "number": 30,
+    "name": "バグパイパー",
+    "hex": "#062e27",
+    "rarity": "R"
+  },
+  {
+    "id": "rhk-31",
+    "number": 31,
+    "name": "アボカド",
+    "hex": "#075c3b",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-32",
+    "number": 32,
+    "name": "カクタス",
+    "hex": "#078b4c",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-33",
+    "number": 33,
+    "name": "グラニースミス",
+    "hex": "#73b52c",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-34",
+    "number": 34,
+    "name": "ドワーフ",
+    "hex": "#27352a",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-35",
+    "number": 35,
+    "name": "ウィーピングウィロー",
+    "hex": "#546746",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-36",
+    "number": 36,
+    "name": "スリーピングビューティー",
+    "hex": "#8e1749",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-37",
+    "number": 37,
+    "name": "マレフィセント",
+    "hex": "#33203d",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-38",
+    "number": 38,
+    "name": "グレープ",
+    "hex": "#552263",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-39",
+    "number": 39,
+    "name": "シスル",
+    "hex": "#81508d",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-40",
+    "number": 40,
+    "name": "ライラック",
+    "hex": "#916080",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-41",
+    "number": 41,
+    "name": "アメジスト",
+    "hex": "#6283bd",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-42",
+    "number": 42,
+    "name": "ダーリンライラック",
+    "hex": "#99a0ca",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-43",
+    "number": 43,
+    "name": "ウィンターミスト",
+    "hex": "#8da8a9",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-44",
+    "number": 44,
+    "name": "グレーゴースト",
+    "hex": "#a1a796",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-45",
+    "number": 45,
+    "name": "アイアンウッド",
+    "hex": "#665c50",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-46",
+    "number": 46,
+    "name": "シルバーフォックス",
+    "hex": "#9b9b9a",
+    "rarity": "SR"
+  },
+  {
+    "id": "rhk-47",
+    "number": 47,
+    "name": "カレイドスコープ",
+    "hex": "#e14a22",
+    "rarity": "SSR",
+    "multi": [
+      "#e02b31",
+      "#eca620",
+      "#0a7a58",
+      "#1f75b3",
+      "#e6487f"
+    ]
+  },
+  {
+    "id": "rhk-48",
+    "number": 48,
+    "name": "カーディガンズ",
+    "hex": "#b89b72",
+    "rarity": "SSR",
+    "multi": [
+      "#d5b781",
+      "#569b91",
+      "#ddc08f",
+      "#7895a3",
+      "#d2a878"
+    ]
+  }
+]
