@@ -1,1 +1,7 @@
-# Spool materials
+newmtl spool_body
+Kd 0.56 0.26 0.23
+Ns 45.0
+
+newmtl thread
+Kd 0.72 0.25 0.20
+Ns 42.0
