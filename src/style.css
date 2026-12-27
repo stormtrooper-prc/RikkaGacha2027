@@ -536,3 +536,14 @@ footer,.top-actions button,.pull-hint,.confirm-card p,.result-actions button{
   letter-spacing:0;
 }
 .rarity-list > div > b { margin-top:2px; }
+
+/* Restore the retro display lettering for headings only. */
+:root {
+  --display:'Dela Gothic One','Hiragino Kaku Gothic StdN',Meiryo,sans-serif;
+  --serif:'Shippori Mincho','Yu Mincho','Hiragino Mincho ProN',serif;
+}
+.intro h1 { font-family:var(--display);font-weight:400; }
+.collection-strip h2,.catalog-head h2,.result-copy h2,
+.capsule-card h2,.confirm-card h2 {
+  font-family:var(--serif);font-weight:700;
+}
