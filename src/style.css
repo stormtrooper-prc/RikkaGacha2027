@@ -581,3 +581,36 @@ footer,.top-actions button,.pull-hint,.confirm-card p,.result-actions button{
 @media(max-width:760px) {
   .item-card { padding:7px 4px 5px; }
 }
+
+/* Printed paper and display lettering on individual collection previews. */
+.result-card.is-archive {
+  background-image:url('../public/print-grain.png?v=3'),
+    linear-gradient(155deg,var(--archive-base),#f6f1e8 72%);
+  background-size:192px 192px,100% 100%;
+}
+.result-card.is-archive .model-wrap {
+  background-image:url('../public/print-grain.png?v=3'),
+    radial-gradient(ellipse at 50% 45%,var(--archive-light) 0%,var(--archive-base) 56%,#f6f1e8 90%);
+  background-size:192px 192px,100% 100%;
+}
+.result-card.is-archive .result-topline {
+  font-family:var(--display);
+  font-weight:400;
+  letter-spacing:.08em;
+  color:var(--print-blue);
+}
+.result-card.is-archive .result-copy h2 {
+  font-family:var(--display);
+  font-weight:400;
+  color:var(--print-blue);
+  text-shadow:1px 2px #e6b94a;
+  letter-spacing:.025em;
+}
+.result-card.is-archive .model-caption,
+.result-card.is-archive .result-code,
+.result-card.is-archive .result-meta {
+  font-family:var(--sans);
+  font-weight:800;
+  color:var(--read-ink);
+}
+.result-card.is-archive .model-caption { letter-spacing:.08em; }
