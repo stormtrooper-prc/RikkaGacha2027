@@ -345,3 +345,100 @@ footer{color:#494d62}
   .poster-corner,.poster-edition{display:none}
   .poster-art{inset:0 -3px 12px}
 }
+
+/* Collection and drop screens: the same early-Heisei printed colors. */
+.catalog-backdrop,.capsule-backdrop{
+  background:rgba(19,27,55,.84);
+}
+.catalog-card,.capsule-card{
+  color:var(--print-ink);
+  border:3px solid var(--print-ink);
+  border-radius:2px;
+  box-shadow:4px 4px 0 #d93046,7px 7px 0 #f4d641,0 18px 55px #111a3977;
+  background-color:#f4e8c9;
+}
+.catalog-card{
+  background-image:url('../public/print-grain.png'),
+    linear-gradient(125deg,#fff2d2 0%,#f2e2bd 100%);
+  border-top:9px solid var(--print-blue);
+}
+.catalog-head{
+  border-bottom:3px solid var(--print-red);
+  padding-bottom:10px;
+}
+.catalog-head .result-topline,.capsule-card .result-topline{
+  color:#30477d;font-weight:500;
+}
+.catalog-head h2{
+  font-family:var(--display);font-weight:400;letter-spacing:.03em;
+  text-shadow:2px 2px #e9bd43;color:var(--print-blue);
+}
+.catalog-head p,.catalog-head p span{color:#44445a}
+.catalog-head p b{color:#ac2439}
+.catalog-filters{
+  color:#fff1c1;background:var(--print-blue);
+  border:0;border-bottom:3px solid var(--print-yellow);padding:8px 7px;
+  margin:12px 0 10px;letter-spacing:.08em;
+}
+.catalog-grid{gap:9px;padding:3px 4px 14px}
+.item-card{
+  border:1.5px solid #334574;border-radius:2px;
+  background-color:#fff0cb;
+  background-image:url('../public/print-grain.png'),linear-gradient(145deg,#fff3d4,#f4dfae);
+  box-shadow:2px 2px 0 #c1a87c;color:var(--print-ink);
+}
+.item-card:not(.locked){border-top:4px solid #c63849}
+.item-card:not(.locked):hover,.item-card:not(.locked):focus-visible{
+  background-color:#ffefbc;border-color:#b62f42;box-shadow:2px 2px 0 #b62f42;
+}
+.item-card.locked{
+  background:#ded8c8;border-color:#9d998d;box-shadow:1px 1px 0 #b1a998;
+}
+.item-head{color:#3c4b70}
+.item-rarity{
+  background:#e8c961;color:#26345a;padding:1px 4px;border:1px solid #6f664f;
+}
+.item-rarity[data-rarity="R"]{background:#84c9d1;color:#203758}
+.item-rarity[data-rarity="SR"]{background:#d8a2cf;color:#562c63}
+.item-rarity[data-rarity="SSR"]{background:#f5c549;color:#663514}
+.item-card.locked .item-rarity{background:#cec9bc;color:#625e55;border-color:#a7a094}
+.item-name{font-weight:700;color:#26345a}
+.item-card.locked .item-name,.item-card.locked .item-head{color:#777469}
+.item-count{color:#923344;font-weight:500}
+.catalog-foot{border-top:2px solid #344879;color:#484457}
+.catalog-foot .reset-inline{color:#a12438}
+.modal-close{color:#26345a}
+.capsule-card{
+  isolation:isolate;overflow:hidden;
+  background-image:url('../public/print-grain.png'),
+    radial-gradient(circle at 5px 5px,#28478135 1px,transparent 1.7px),
+    linear-gradient(155deg,#f8dd76 0%,#f8dd76 13%,#f6e8c8 13%,#f6e8c8 84%,#5ebfc7 84%);
+  background-size:192px 192px,8px 8px,100% 100%;
+}
+.capsule-card:after{
+  content:"";position:absolute;inset:6px;border:1px solid #31457977;pointer-events:none;
+}
+.capsule-card .result-topline{
+  display:inline-block;background:#263b77;color:#fff0b9;
+  padding:5px 9px;letter-spacing:.12em;box-shadow:2px 2px 0 #bd3446;
+}
+.capsule-card h2{
+  font-family:var(--display);font-weight:400;color:#263b77;
+  text-shadow:1px 2px #e8b43d;letter-spacing:.03em;
+}
+.capsule-card p{color:#423d4b}
+.capsule-tap-hint{
+  display:inline-block;background:#c72e43;color:#fff1c3;
+  border:2px solid #632b43;box-shadow:2px 2px 0 #263b77;padding:5px 10px;
+}
+/* Keep the unopened capsule and background independent of the prize. */
+.capsule-card .opened-capsule{z-index:1}
+@media(max-width:760px){
+  .catalog-grid{gap:7px;padding:3px 3px 12px}
+  .catalog-card{border-top-width:6px}
+  .item-rarity{padding:1px 2px}
+}
+@media(max-width:380px){
+  .catalog-filters{letter-spacing:0;font-size:6px}
+  .capsule-card{padding-left:18px;padding-right:18px}
+}
