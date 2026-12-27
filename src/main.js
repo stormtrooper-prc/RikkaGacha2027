@@ -149,7 +149,10 @@ async function dispenseCapsule(color, short){
   } finally {flap.style.transform='';}
 }
 async function draw(){
-  if(busy)return;
+  if(busy||state.pending)return;
+  const p=weightedProduct(), color=randomCapsuleColor();
+  currentProduct=p;
+  state.pending={productId:p.id,color};
   busy=true;state.plays++;save();updateStats();
   $('draw-button').disabled=true;$('handle').disabled=true;
   document.body.classList.add('is-spinning');sound('spin');
@@ -159,10 +162,6 @@ async function draw(){
     $('machine').classList.add('shaking');sound('drop');
     await delay(short?100:250);
     $('machine').classList.remove('shaking');document.body.classList.remove('is-spinning');
-    const p=weightedProduct(), color=randomCapsuleColor();currentProduct=p;
-    const previous=state.owned[p.id]?.count||0;
-    state.owned[p.id]={count:previous+1,first:state.owned[p.id]?.first??Date.now()};
-    save();updateStats();
     await dispenseCapsule(color,short);
     showCapsule(color);
   } finally {
@@ -207,7 +206,15 @@ function showCapsule(color){
   $('open-capsule').classList.remove('opened','arrived');
   if(!state.shortFX)requestAnimationFrame(()=>$('open-capsule').classList.add('arrived'));
 }
-function openCapsule(){if(!currentProduct||!$('capsule-modal').classList.contains('open'))return;$('open-capsule').classList.add('opened');$('capsule-modal').classList.remove('open');$('capsule-modal').setAttribute('aria-hidden','true');sound('open');setTimeout(()=>showResult(currentProduct,false),state.shortFX?0:320)}
+function openCapsule(){
+  if(!currentProduct||!state.pending||!$('capsule-modal').classList.contains('open'))return;
+  const p=currentProduct, previous=state.owned[p.id]?.count||0;
+  state.owned[p.id]={count:previous+1,first:state.owned[p.id]?.first??Date.now()};
+  delete state.pending;
+  save();updateStats();
+  $('open-capsule').classList.add('opened');$('capsule-modal').classList.remove('open');$('capsule-modal').setAttribute('aria-hidden','true');
+  sound('open');setTimeout(()=>showResult(p,false),state.shortFX?0:320);
+}
 function closeResult(){ if(previewTrigger){$('catalog-modal').inert=false;previewTrigger.focus({preventScroll:true});previewTrigger=null} document.querySelector('.result-card').classList.remove('is-revealing');$('result-modal').classList.remove('open');$('result-modal').setAttribute('aria-hidden','true');if(activeModel){activeModel.dispose();activeModel=null}}
 function render3D(p){if(!three){$('fallback-spool').style.display='flex';return}if(activeModel){activeModel.dispose();activeModel=null}const mount=$('result-model');mount.querySelectorAll('canvas').forEach(c=>c.remove());$('fallback-spool').style.display='none';const THREE=three;let renderer,scene,camera,spool,frame,texture;
 try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.setSize(mount.clientWidth,mount.clientHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(0,0);mount.prepend(renderer.domElement);scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,mount.clientWidth/mount.clientHeight,.1,30);camera.position.set(1.65,1.45,3.65);camera.lookAt(0,0,0);scene.add(new THREE.HemisphereLight(0xfff5e6,0x54423b,2.1));const key=new THREE.DirectionalLight(0xffffff,3);key.position.set(-3,4,4);scene.add(key);const rim=new THREE.DirectionalLight(0xffd39b,1.7);rim.position.set(2,2,-3);scene.add(rim);spool=new THREE.Group();scene.add(spool);
@@ -235,5 +242,12 @@ function closeReset(){$('reset-modal').classList.remove('open');$('reset-modal')
 function resetAll(){state={version:1,owned:{},plays:0,sound:true,shortFX:false};save();updateSettings();updateStats();makeCapsules();closeReset();closeCatalog();showToast('セーブデータをリセットしました')}
 function updateSettings(){$('sound-toggle').classList.toggle('off',!state.sound);$('sound-toggle').textContent=state.sound?'♪':'♫';$('effects-toggle').classList.toggle('off',state.shortFX);$('effects-toggle').textContent=state.shortFX?'✧':'✦'}
 function bind(){ $('draw-button').addEventListener('click',draw);$('handle').addEventListener('click',draw);$('open-capsule').addEventListener('click',openCapsule);$('open-capsule-button').addEventListener('click',openCapsule);let downX=0;const h=$('handle');h.addEventListener('pointerdown',e=>downX=e.clientX);h.addEventListener('pointerup',e=>{if(Math.abs(e.clientX-downX)>20)draw()});$('catalog-open').addEventListener('click',openCatalog);$('catalog-open-bottom').addEventListener('click',openCatalog);$('catalog-close').addEventListener('click',closeCatalog);$('result-close').addEventListener('click',closeResult);$('result-modal').addEventListener('click',e=>{if(e.target===$('result-modal'))closeResult()});$('catalog-modal').addEventListener('click',e=>{if(e.target===$('catalog-modal'))closeCatalog()});$('result-catalog').addEventListener('click',()=>{const archive=document.querySelector('.result-card').classList.contains('is-archive');closeResult();if(!archive)openCatalog()});$('again-button').addEventListener('click',()=>{closeResult();setTimeout(draw,180)});$('sound-toggle').addEventListener('click',()=>{state.sound=!state.sound;save();updateSettings();if(state.sound)sound('tick')});$('effects-toggle').addEventListener('click',()=>{state.shortFX=!state.shortFX;save();updateSettings();showToast(state.shortFX?'演出を短縮しました':'演出を通常に戻しました')});$('reset-open').addEventListener('click',openReset);$('reset-open-catalog').addEventListener('click',openReset);$('reset-cancel').addEventListener('click',closeReset);$('reset-confirm').addEventListener('click',resetAll);$('reset-modal').addEventListener('click',e=>{if(e.target===$('reset-modal'))closeReset()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('reset-modal').classList.contains('open'))closeReset();else if($('result-modal').classList.contains('open'))closeResult();else if($('catalog-modal').classList.contains('open'))closeCatalog()}})}
-async function init(){loadSave();try{const res=await fetch('./public/data/products.json');products=await res.json();}catch(e){console.error('商品データが読み込めません',e);return}for(const p of products)byRarity[p.rarity].push(p);makeCapsules();updateStats();updateSettings();bind();try{const module=await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js');three=module}catch(e){console.warn('Three.jsを読み込めず、軽量表示を使います',e)}}
+async function init(){loadSave();try{const res=await fetch('./public/data/products.json');products=await res.json();}catch(e){console.error('商品データが読み込めません',e);return}for(const p of products)byRarity[p.rarity].push(p);makeCapsules();updateStats();updateSettings();bind();
+if(state.pending){
+  const pendingProduct=products.find(p=>p.id===state.pending.productId);
+  if(pendingProduct&&typeof state.pending.color==='string'){
+    currentProduct=pendingProduct;showCapsule(state.pending.color);
+  }else{delete state.pending;save()}
+}
+try{const module=await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js');three=module}catch(e){console.warn('Three.jsを読み込めず、軽量表示を使います',e)}}
 init();
