@@ -784,3 +784,8 @@ button.capsule-tap-hint {
 }
 button.capsule-tap-hint:focus-visible { outline:3px solid #263b77; outline-offset:4px; }
 button.capsule-tap-hint:active { transform:translateY(2px); box-shadow:none; }
+
+/* Preserve the printed light palette in dark-mode browsers. */
+:root {
+  color-scheme: only light;
+}
