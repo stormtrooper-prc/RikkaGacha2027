@@ -1,6 +1,57 @@
 const SPOOL_BODY_COLOR = '#8f433e';
 const rarityNames = {N:"STANDARD COLOR",R:"COLOR SELECTION",SR:"SPECIAL COLOR",SSR:"RARE MULTICOLOR"};
 const rarityRates = {N:41,R:35,SR:20,SSR:4};
+// Color-name readings are interpretive notes, not manufacturer naming claims.
+const colorNotes = [
+  "Black｜黒。光を吸い込むような、深く落ち着いた色。",
+  "Brown｜茶色。木や土を思わせる、温かみのある色。",
+  "Toffee Crunch｜カリッとしたトフィー。砂糖とバターで作る菓子の香ばしさを連想させる名前。",
+  "Gentleman｜紳士。上品で落ち着いた装いを思わせる言葉。",
+  "Beige｜ベージュ。染めていない羊毛のような、淡い黄褐色。",
+  "Whitest White｜いちばん白い白。澄んだ明るい白を強調する表現。",
+  "Maya｜マヤ。人名やマヤ文明などを指すことがある名前。ここでは響きも楽しんで。",
+  "Sweet Lychee｜甘いライチ。みずみずしい果実を思わせる名前。",
+  "Rockin’ Red｜弾けるような赤。ロックの勢いを感じさせる表現。",
+  "Cherry Pie｜チェリーのパイ。熟したさくらんぼを詰めた焼き菓子。",
+  "Pink Tutu｜ピンクのチュチュ。バレエ衣装のふんわりしたスカート。",
+  "Ballerina｜バレエを踊る女性。軽やかな舞台姿を連想させる名前。",
+  "Doll House｜人形の家。小さな家具を置いたミニチュアの世界。",
+  "Pink Pearl｜ピンク色の真珠。柔らかな光沢を思わせる名前。",
+  "Dragon Fire｜ドラゴンの炎。空想の生き物が吐く炎をイメージした言葉。",
+  "Orange Zest｜オレンジの皮の香り。zest は柑橘の皮の表面も指す。",
+  "Sunny Side Up｜片面焼きの目玉焼き。黄身を太陽に見立てた呼び名。",
+  "Light Bulb｜電球。ぱっと灯る明かりを思わせる名前。",
+  "Dandelion Wine｜たんぽぽのワイン。花を使った果実酒のような飲み物。",
+  "Lemon Tart｜レモンのタルト。甘酸っぱい柑橘の焼き菓子。",
+  "Lights Out｜消灯。明かりが消えたあとの暗さを連想させる表現。",
+  "Sapphire｜サファイア。青い宝石の名としてよく知られる言葉。",
+  "Truce / Truth｜トゥルースには「休戦」「真実」など、似た響きの英語がある。",
+  "Midnight Sky｜真夜中の空。深い夜空を思わせる名前。",
+  "Amalfi Coast｜アマルフィ海岸。イタリア南部の海沿いの地域。",
+  "Bluebird｜青い鳥。幸せの象徴としても親しまれる名前。",
+  "Peacock Green｜孔雀の緑。羽の光沢を思わせる色の呼び名。",
+  "Turquoise｜トルコ石。青と緑の間にある鮮やかな色の呼び名。",
+  "Marooned｜置き去りにされた、孤立した。maroon は暗い赤褐色の名でもある。",
+  "Bagpiper｜バグパイプの奏者。袋から空気を送り込む楽器を演奏する人。",
+  "Avocado｜アボカド。緑の皮と柔らかな果肉を持つ果実。",
+  "Cactus｜サボテン。乾いた土地に育つ植物の名。",
+  "Granny Smith｜青りんごの品種。きりっとした酸味で知られる。",
+  "Dwarf｜小人、あるいは小型のもの。小さな姿を連想させる言葉。",
+  "Weeping Willow｜しだれ柳。枝が地面へ向かって垂れる木。",
+  "Sleeping Beauty｜眠れる森の美女。長い眠りにつく姫の物語。",
+  "Maleficent｜邪悪な、害をなす。幻想的な響きの英語。",
+  "Grape｜ぶどう。房になった熟した果実を思わせる名前。",
+  "Thistle｜あざみ。とげのある葉と花を持つ植物。",
+  "Lilac｜ライラック。淡い紫の花を咲かせる低木。",
+  "Amethyst｜アメジスト。紫色の水晶の一種。",
+  "Darling Lilac｜愛しいライラック。花の名に親しみを添えた表現。",
+  "Winter Mist｜冬の霧。冷たい朝の淡いかすみを思わせる名前。",
+  "Grey Ghost｜灰色の幽霊。淡く静かな気配を連想させる名前。",
+  "Ironwood｜鉄木。硬い木材を持つさまざまな樹木の呼び名。",
+  "Silver Fox｜銀狐。銀色を帯びた毛並みのキツネ。",
+  "Kaleidoscope｜万華鏡。鏡と色片が織りなす模様が、回すたびに変化する。",
+  "Cardigans｜カーディガンの複数形。前開きのニット衣料の名。"
+];
 const STORAGE_KEY = 'rikkagacha.save.v1';
 let products = [];
 let state = {version:1,owned:{},plays:0,sound:true,shortFX:false};
@@ -68,6 +119,8 @@ function setYarnColor(p){
 }
 let previewTrigger=null;
 function showResult(p,archive){if(archive){previewTrigger=document.activeElement;$('catalog-modal').inert=true}currentProduct=p;const count=state.owned[p.id]?.count||1;const isNew=!archive&&count===1;$('result-modal').classList.add('open');$('result-modal').setAttribute('aria-hidden','false');const card=document.querySelector('.result-card');card.dataset.rarity=p.rarity;card.classList.toggle('is-archive',archive);
+$('color-note').hidden=!archive;
+$('color-note-text').textContent=archive?(colorNotes[p.number-1]||'') : '';
 card.classList.remove('is-revealing');
 const effects=$('reveal-effects');effects.replaceChildren();
 $('reveal-message').textContent=({N:'獲得',R:'レアカラー獲得',SR:'スペシャルカラー獲得',SSR:'スーパーレア獲得'})[p.rarity];

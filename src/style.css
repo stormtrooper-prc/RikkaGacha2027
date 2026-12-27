@@ -614,3 +614,47 @@ footer,.top-actions button,.pull-hint,.confirm-card p,.result-actions button{
   color:var(--read-ink);
 }
 .result-card.is-archive .model-caption { letter-spacing:.08em; }
+
+/* Short word notes appear only in the collection preview. */
+.result-card.is-archive {
+  max-height:calc(100vh - 40px);
+  max-height:calc(100dvh - 40px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.color-note:not([hidden]) {
+  display:block;
+  margin-top:14px;
+  padding:10px 12px;
+  text-align:left;
+  border:1px solid var(--archive-dark,#a99873);
+  border-left:4px solid var(--archive-dark,#a99873);
+  background-color:#fff4d8;
+  background-image:url('../public/print-grain.png?v=3');
+}
+.color-note-label {
+  font-family:var(--display);
+  font-size:14px;
+  color:var(--print-blue);
+}
+.color-note-label span {
+  font-family:var(--sans);
+  font-size:10px;
+  font-weight:800;
+  margin-left:5px;
+  letter-spacing:.06em;
+}
+.color-note p {
+  margin:5px 0 3px;
+  font-family:var(--sans);
+  font-size:13px;
+  line-height:1.6;
+  font-weight:700;
+  color:var(--read-ink);
+}
+.color-note small {
+  font-family:var(--sans);
+  font-size:11px;
+  font-weight:600;
+  color:var(--read-muted);
+}
