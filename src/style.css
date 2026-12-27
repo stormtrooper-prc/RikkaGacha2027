@@ -810,3 +810,26 @@ button.capsule-tap-hint:active { transform:translateY(2px); box-shadow:none; }
 :root {
   --display:"Rikka Dela Gothic","Dela Gothic One","Hiragino Kaku Gothic ProN",sans-serif;
 }
+
+/* Keep the two headline phrases together on narrow screens. */
+.intro h1 {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:nowrap;
+  gap:clamp(8px, 2vw, 24px);
+}
+.intro h1 span,.intro h1 em { white-space:nowrap; }
+@media(max-width:760px) {
+  .intro h1 { font-size:clamp(18px, 6.5vw, 42px); }
+  .collection-strip {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px 12px;
+    padding:12px;
+  }
+  .collection-strip > div:first-child { grid-column:1 / -1; }
+  .collection-strip h2 { white-space:nowrap; font-size:clamp(14px,4.2vw,20px); }
+  .collection-strip .strip-preview { margin-left:0; }
+  .collection-strip .strip-link { justify-self:end; }
+}
