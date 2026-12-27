@@ -772,3 +772,15 @@ footer { align-items:center; gap:12px; flex-wrap:wrap; }
 .dispensed-seam { top:49%; left:1%; width:98%; height:2%; background:#f7f0dcaa; border-radius:50%; }
 .dispensed-glint { top:10%;left:19%;width:13%;height:25%;border-radius:50%;background:#ffffffa3;transform:rotate(27deg); }
 .prize-window .prize-flap { transform-origin:top center; transition:transform .18s ease; }
+
+/* The opening label is also a touch and keyboard control. */
+button.capsule-tap-hint {
+  min-height:44px;
+  padding:8px 14px;
+  font:800 14px/1.3 var(--sans);
+  letter-spacing:.035em;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+button.capsule-tap-hint:focus-visible { outline:3px solid #263b77; outline-offset:4px; }
+button.capsule-tap-hint:active { transform:translateY(2px); box-shadow:none; }
