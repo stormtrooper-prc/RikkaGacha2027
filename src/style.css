@@ -240,7 +240,7 @@ body.is-spinning .handle{transform:translateX(-50%) rotate(360deg)}
 }
 html{background:#eee5d2}
 body{
-  background-image:url('../public/print-grain.png?v=2'),radial-gradient(ellipse at 50% 0,#fff5dc,transparent 65%);
+  background-image:url('../public/print-grain.png?v=3'),radial-gradient(ellipse at 50% 0,#fff5dc,transparent 65%);
   background-color:#f1e8d6;
 }
 .topbar{border-bottom:3px solid var(--print-ink);box-shadow:0 3px 0 var(--print-yellow)}
@@ -271,7 +271,7 @@ body{
 .poster-art{
   position:absolute;inset:0 0 12px;overflow:hidden;z-index:-1;pointer-events:none;
   border:3px solid var(--print-ink);border-radius:3px;
-  background-image:url('../public/print-grain.png?v=2'),
+  background-image:url('../public/print-grain.png?v=3'),
     radial-gradient(circle,#f8dfab66 1px,transparent 1.6px),
     linear-gradient(151deg,#273979 0 29%,#bc2648 29% 42%,#edab36 42% 49%,#47b1b9 49% 67%,#263572 67% 100%);
   background-size:192px 192px,7px 7px,100% 100%;
@@ -301,7 +301,7 @@ body{
 .machine-shadow{z-index:0}
 .pull-hint{z-index:2;background:#f8e8b9;color:var(--print-ink);border:1px solid var(--print-ink)}
 .side-panel{
-  background-image:url('../public/print-grain.png?v=2'),linear-gradient(150deg,#fff1c9,#f2dfb6);
+  background-image:url('../public/print-grain.png?v=3'),linear-gradient(150deg,#fff1c9,#f2dfb6);
   border:2px solid var(--print-ink);border-top:8px solid var(--print-blue);
   box-shadow:4px 4px 0 #b93c4e;border-radius:2px;padding:20px 15px
 }
@@ -319,7 +319,7 @@ body{
 .draw-button span{background:#f4d641;color:#282c50;text-shadow:none;border:1px solid #642b39}
 .collection-strip{
   border:2px solid var(--print-ink);border-left:9px solid var(--print-red);
-  background-image:url('../public/print-grain.png?v=2'),linear-gradient(115deg,#f6d957,#f5e5bd);
+  background-image:url('../public/print-grain.png?v=3'),linear-gradient(115deg,#f6d957,#f5e5bd);
   box-shadow:3px 3px 0 var(--print-blue);padding:12px 16px
 }
 .collection-strip h2,.catalog-head h2,.result-copy h2,.capsule-card h2{
@@ -327,7 +327,7 @@ body{
 }
 footer{color:#494d62}
 .result-card,.capsule-card,.catalog-card,.confirm-card{
-  background-image:url('../public/print-grain.png?v=2');
+  background-image:url('../public/print-grain.png?v=3');
 }
 .result-card:not(.is-revealing):not(.is-archive),.capsule-card,.catalog-card,.confirm-card{
   border-color:var(--print-ink)
@@ -358,7 +358,7 @@ footer{color:#494d62}
   background-color:#f4e8c9;
 }
 .catalog-card{
-  background-image:url('../public/print-grain.png?v=2'),
+  background-image:url('../public/print-grain.png?v=3'),
     linear-gradient(125deg,#fff2d2 0%,#f2e2bd 100%);
   border-top:9px solid var(--print-blue);
 }
@@ -384,7 +384,7 @@ footer{color:#494d62}
 .item-card{
   border:1.5px solid #334574;border-radius:2px;
   background-color:#fff0cb;
-  background-image:url('../public/print-grain.png?v=2'),linear-gradient(145deg,#fff3d4,#f4dfae);
+  background-image:url('../public/print-grain.png?v=3'),linear-gradient(145deg,#fff3d4,#f4dfae);
   box-shadow:2px 2px 0 #c1a87c;color:var(--print-ink);
 }
 .item-card:not(.locked){border-top:4px solid #c63849}
@@ -410,7 +410,7 @@ footer{color:#494d62}
 .modal-close{color:#26345a}
 .capsule-card{
   isolation:isolate;overflow:hidden;
-  background-image:url('../public/print-grain.png?v=2'),
+  background-image:url('../public/print-grain.png?v=3'),
     radial-gradient(circle at 5px 5px,#28478135 1px,transparent 1.7px),
     linear-gradient(155deg,#f8dd76 0%,#f8dd76 13%,#f6e8c8 13%,#f6e8c8 84%,#5ebfc7 84%);
   background-size:192px 192px,8px 8px,100% 100%;
