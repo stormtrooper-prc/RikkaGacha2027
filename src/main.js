@@ -112,7 +112,64 @@ if(type==='reveal-SR'||type==='reveal-SSR'){
 return
 }if(type==='rare'||type==='complete'){tone(hz,dur,wave,now,dur*.7);tone(hz*1.25,dur*.65,'sine',now+.1,dur*.5);tone(hz*1.5,dur*.45,'triangle',now+.24,dur*.4)}else tone(hz,dur,wave,now,dur*.7);function tone(freq,duration,oscType,start,level){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=oscType;o.frequency.setValueAtTime(freq,start);if(type==='drop')o.frequency.exponentialRampToValueAtTime(70,start+duration);g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(level*.12,start+.012);g.gain.exponentialRampToValueAtTime(.0001,start+duration);o.connect(g).connect(audioCtx.destination);o.start(start);o.stop(start+duration)}}catch(e){}}
 function weightedProduct(){const roll=Math.random()*100;let rarity=roll<41?'N':roll<76?'R':roll<96?'SR':'SSR';const group=byRarity[rarity];return group[Math.floor(Math.random()*group.length)]}
-async function draw(){if(busy)return;busy=true;state.plays++;save();updateStats();$('draw-button').disabled=true;$('handle').disabled=true;document.body.classList.add('is-spinning');sound('spin');const short=state.shortFX;await delay(short?200:850);$('machine').classList.add('shaking');sound('drop');await delay(short?180:430);$('machine').classList.remove('shaking');document.body.classList.remove('is-spinning');const p=weightedProduct();currentProduct=p;const previous=state.owned[p.id]?.count||0;state.owned[p.id]={count:previous+1,first:state.owned[p.id]?.first??Date.now()};save();updateStats();const flap=document.querySelector('.prize-flap');flap.style.transform='rotateX(74deg)';setTimeout(()=>{flap.style.transform='';},650);await delay(short?0:280);showCapsule(p);$('draw-button').disabled=false;$('handle').disabled=false;busy=false;}
+const capsuleColors=['#df3525','#3297c8','#e6d126','#38a54b','#df5b83'];
+function randomCapsuleColor(){return capsuleColors[Math.floor(Math.random()*capsuleColors.length)];}
+async function dispenseCapsule(color, short){
+  const stage=document.querySelector('.machine-stage'), outlet=document.querySelector('.prize-window');
+  const ball=$('dispensed-capsule'), flap=document.querySelector('.prize-flap');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let rect=outlet.getBoundingClientRect();
+  if(rect.top<0 || rect.bottom>window.innerHeight){
+    outlet.scrollIntoView({block:'center',behavior:'instant'});
+    rect=outlet.getBoundingClientRect();
+  }
+  const bounds=stage.getBoundingClientRect();
+  const size=Math.min(48,Math.max(34,rect.width*.78));
+  const x=rect.left-bounds.left+(rect.width-size)/2;
+  const y=rect.top-bounds.top+(rect.height-size)/2;
+  ball.style.setProperty('--dispense-color',color);
+  ball.style.width=ball.style.height=size+'px';
+  ball.style.left=x+'px';ball.style.top=y+'px';
+  flap.style.transform='rotateX(74deg)';
+  try {
+    if(typeof ball.animate!=='function'){await delay(short?100:350);return;}
+    const animation=ball.animate(reduced ? [
+      {opacity:0,transform:'translate(0,0) scale(.8)'},
+      {opacity:1,transform:'translate(12px,16px) scale(1)'}
+    ] : [
+      {opacity:0,transform:'translate(0,0) scale(.45) rotate(-12deg)',offset:0},
+      {opacity:1,transform:'translate(3px,8px) scale(.9) rotate(5deg)',offset:.22},
+      {opacity:1,transform:'translate(10px,27px) scale(1.1) rotate(28deg)',offset:.48},
+      {opacity:1,transform:'translate(16px,39px) scale(1.04) rotate(42deg)',offset:.66},
+      {opacity:1,transform:'translate(20px,35px) scale(1.04) rotate(47deg)',offset:.8},
+      {opacity:1,transform:'translate(23px,40px) scale(1.04) rotate(52deg)',offset:1}
+    ],{duration:short||reduced?260:850,easing:'cubic-bezier(.2,.55,.35,1)',fill:'forwards'});
+    await animation.finished;
+    animation.cancel();
+  } finally {flap.style.transform='';}
+}
+async function draw(){
+  if(busy)return;
+  busy=true;state.plays++;save();updateStats();
+  $('draw-button').disabled=true;$('handle').disabled=true;
+  document.body.classList.add('is-spinning');sound('spin');
+  const short=state.shortFX;
+  try {
+    await delay(short?200:850);
+    $('machine').classList.add('shaking');sound('drop');
+    await delay(short?100:250);
+    $('machine').classList.remove('shaking');document.body.classList.remove('is-spinning');
+    const p=weightedProduct(), color=randomCapsuleColor();currentProduct=p;
+    const previous=state.owned[p.id]?.count||0;
+    state.owned[p.id]={count:previous+1,first:state.owned[p.id]?.first??Date.now()};
+    save();updateStats();
+    await dispenseCapsule(color,short);
+    showCapsule(color);
+  } finally {
+    document.body.classList.remove('is-spinning');$('machine').classList.remove('shaking');
+    $('draw-button').disabled=false;$('handle').disabled=false;busy=false;
+  }
+}
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function setYarnColor(p){
   $('fallback-spool').innerHTML=spoolThumbnail(p);
@@ -140,12 +197,11 @@ if(!archive){
   }
 }
 $('result-rarity').textContent=p.rarity;$('result-rarity').dataset.rarity=p.rarity;$('result-topline').textContent='COLLECTION PREVIEW';$('result-topline').hidden=!archive;$('new-tag').textContent='NEW!';$('new-tag').hidden=!isNew;$('result-code').textContent=`No.${String(p.number).padStart(2,'0')}`;$('result-title').textContent=p.name;$('result-item-count').textContent=`累計 ${count}個`; $('result-rarity-label').textContent=rarityNames[p.rarity];$('result-rarity-label').hidden=!archive;$('again-button').style.display=archive?'none':'';$('result-catalog').textContent=archive?'閉じる':'図鑑をみる';setYarnColor(p);render3D(p);$('result-close').focus({preventScroll:true})}
-function showCapsule(){
+function showCapsule(color){
   const card=$('capsule-card');
-  // Capsule color is drawn independently of the prize rarity.
-  const colors=['#df3525','#3297c8','#e6d126','#38a54b','#df5b83'];
+  // The shell color is independent of the prize rarity.
   delete card.dataset.rarity;
-  card.style.setProperty('--capsule-color',colors[Math.floor(Math.random()*colors.length)]);
+  card.style.setProperty('--capsule-color',color);
   $('capsule-modal').classList.add('open');
   $('capsule-modal').setAttribute('aria-hidden','false');
   $('open-capsule').classList.remove('opened','arrived');
