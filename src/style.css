@@ -789,3 +789,12 @@ button.capsule-tap-hint:active { transform:translateY(2px); box-shadow:none; }
 :root {
   color-scheme: only light;
 }
+
+/* Match the acquired color name to the retro catalog lettering. */
+.result-card .result-copy h2 {
+  font-family:var(--display);
+  font-weight:400;
+  color:var(--print-ink);
+  text-shadow:1px 2px #e6b94a;
+  letter-spacing:.025em;
+}
