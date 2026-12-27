@@ -231,3 +231,117 @@ body.is-spinning .handle{transform:translateX(-50%) rotate(360deg)}
   background:repeating-linear-gradient(135deg,transparent 0 9px,var(--archive-light) 9px 10px,transparent 10px 18px);
 }
 .result-card.is-archive .reveal-effects{display:none}
+
+/* 平成初期の雑誌広告をイメージした印刷表現 */
+:root{
+  --print-ink:#182244;--print-blue:#203b7b;--print-red:#d93046;
+  --print-yellow:#f4d641;--print-cyan:#56c8cf;--print-pink:#e05b93;
+  --display:'Dela Gothic One','Hiragino Kaku Gothic StdN','Hiragino Sans',Meiryo,sans-serif;
+}
+html{background:#eee5d2}
+body{
+  background-image:url('../public/print-grain.png'),radial-gradient(ellipse at 50% 0,#fff5dc,transparent 65%);
+  background-color:#f1e8d6;
+}
+.topbar{border-bottom:3px solid var(--print-ink);box-shadow:0 3px 0 var(--print-yellow)}
+.brand{font-family:var(--display);color:var(--print-ink);letter-spacing:.01em}
+.brand-mark{
+  font-family:var(--display);border:2px solid var(--print-ink);border-radius:3px;
+  color:#fff1b2;background:var(--print-red);box-shadow:2px 2px 0 var(--print-ink);
+  transform:rotate(-5deg)
+}
+.brand small{color:#42517b}
+.icon-button,.catalog-open,.strip-link,.secondary-button{
+  border:1.5px solid var(--print-ink);background-color:#f9edcf;color:var(--print-ink);
+  box-shadow:2px 2px 0 #344879;border-radius:2px
+}
+.catalog-open b{color:#ac2439}
+.intro{position:relative;padding-bottom:27px}
+.eyebrow{color:#354677;font-weight:500;letter-spacing:.13em}
+.eyebrow span{background:var(--print-red);border-radius:0;transform:rotate(45deg)}
+.intro h1{
+  font-family:var(--display);font-weight:400;letter-spacing:.015em;
+  font-size:clamp(29px,5.3vw,54px);line-height:1.3;color:var(--print-blue);
+  text-shadow:2px 2px #f5d34a,3px 3px #26345d;
+}
+.intro h1 span,.intro h1 em{display:inline-block;transform:rotate(-2deg)}
+.intro h1 em{color:var(--print-red);transform:rotate(2deg);text-shadow:2px 2px #f5d34a,3px 3px #6c253a}
+.intro p{color:#424457;font-weight:600}
+.machine-stage{isolation:isolate}
+.poster-art{
+  position:absolute;inset:0 0 12px;overflow:hidden;z-index:-1;pointer-events:none;
+  border:3px solid var(--print-ink);border-radius:3px;
+  background-image:url('../public/print-grain.png'),
+    radial-gradient(circle,#f8dfab66 1px,transparent 1.6px),
+    linear-gradient(151deg,#273979 0 29%,#bc2648 29% 42%,#edab36 42% 49%,#47b1b9 49% 67%,#263572 67% 100%);
+  background-size:192px 192px,7px 7px,100% 100%;
+  box-shadow:4px 5px 0 var(--print-ink),7px 8px 0 #c54752;
+}
+.poster-art:after{
+  content:"";position:absolute;inset:9px;border:1px solid #f9e9b98c;
+}
+.poster-corner,.poster-edition{
+  position:absolute;z-index:2;color:#202b52;background:#f4d54a;
+  border:2px solid #202b52;box-shadow:3px 3px #202b52;
+}
+.poster-corner{
+  top:24px;left:22px;padding:5px 9px;font:400 clamp(15px,2vw,24px)/1.04 var(--display);
+  transform:rotate(-8deg)
+}
+.poster-edition{
+  right:20px;bottom:30px;padding:5px 8px;font:500 10px var(--mono);transform:rotate(6deg);
+  background:#ef668e
+}
+.poster-edition b{font:400 22px var(--display)}
+.poster-slash{
+  position:absolute;right:-12%;top:14%;width:55%;height:14%;
+  background:repeating-linear-gradient(135deg,#f5d641 0 8px,#253676 8px 13px);
+  opacity:.7;transform:rotate(-13deg)
+}
+.machine-shadow{z-index:0}
+.pull-hint{z-index:2;background:#f8e8b9;color:var(--print-ink);border:1px solid var(--print-ink)}
+.side-panel{
+  background-image:url('../public/print-grain.png'),linear-gradient(150deg,#fff1c9,#f2dfb6);
+  border:2px solid var(--print-ink);border-top:8px solid var(--print-blue);
+  box-shadow:4px 4px 0 #b93c4e;border-radius:2px;padding:20px 15px
+}
+.panel-label,.strip-kicker{color:#30477d;font-weight:500}
+.collection-number{font-family:var(--display);color:var(--print-blue)}
+.collection-number small{color:var(--print-red)}
+.progress-track{background:#d6c59c;border-radius:0;border:1px solid #786b52}
+.progress-track span{border-radius:0;background:repeating-linear-gradient(120deg,#d93046 0 7px,#eb6964 7px 10px)}
+.panel-divider,.rarity-list{border-color:#a99873}
+.draw-button,.primary-button{
+  font-family:var(--display);font-weight:400;background-color:#c82e43;color:#fff3cb;
+  border:2px solid #62243c;border-radius:3px;box-shadow:0 4px 0 #71253a,3px 5px 0 #24376e;
+  text-shadow:1px 1px #84253c
+}
+.draw-button span{background:#f4d641;color:#282c50;text-shadow:none;border:1px solid #642b39}
+.collection-strip{
+  border:2px solid var(--print-ink);border-left:9px solid var(--print-red);
+  background-image:url('../public/print-grain.png'),linear-gradient(115deg,#f6d957,#f5e5bd);
+  box-shadow:3px 3px 0 var(--print-blue);padding:12px 16px
+}
+.collection-strip h2,.catalog-head h2,.result-copy h2,.capsule-card h2{
+  font-family:var(--display);font-weight:400;color:var(--print-ink)
+}
+footer{color:#494d62}
+.result-card,.capsule-card,.catalog-card,.confirm-card{
+  background-image:url('../public/print-grain.png');
+}
+.result-card:not(.is-revealing):not(.is-archive),.capsule-card,.catalog-card,.confirm-card{
+  border-color:var(--print-ink)
+}
+@media(max-width:760px){
+  .side-panel{padding:13px 11px 10px}
+  .poster-corner{top:12px;left:7px;font-size:12px;padding:3px}
+  .poster-edition{right:7px;bottom:23px;font-size:8px;padding:2px 4px}
+  .poster-edition b{font-size:15px}
+  .poster-art:after{inset:5px}
+  .intro{padding-bottom:17px}
+  .collection-strip{padding:8px}
+}
+@media(max-width:420px){
+  .poster-corner,.poster-edition{display:none}
+  .poster-art{inset:0 -3px 12px}
+}
