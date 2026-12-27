@@ -661,3 +661,47 @@ footer,.top-actions button,.pull-hint,.confirm-card p,.result-actions button{
 
 /* Hide labels that do not apply to the current result view. */
 .result-card [hidden]{display:none!important}
+
+/* Make the rarity readable at a glance and keep NEW beside the name. */
+.result-card .rarity-badge {
+  min-width:74px;
+  min-height:38px;
+  margin-top:10px;
+  padding:5px 15px;
+  border:2px solid #746656;
+  background:#eee1cb;
+  color:#493d30;
+  font:900 22px/1.1 var(--sans);
+  letter-spacing:.08em;
+  box-shadow:2px 2px 0 #74665666;
+  vertical-align:middle;
+}
+.result-card .rarity-badge[data-rarity="R"] {
+  background:#c5e8f4;color:#164d68;border-color:#397a99;
+}
+.result-card .rarity-badge[data-rarity="SR"] {
+  background:#e4cff7;color:#593280;border-color:#8154a8;
+}
+.result-card .rarity-badge[data-rarity="SSR"] {
+  background:#ffe18a;color:#704700;border-color:#ac781c;
+}
+.result-name-line {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:0 9px;
+}
+.result-name-line h2 { margin:4px 0 9px; }
+.result-name-line .new-tag {
+  display:inline-block;
+  height:auto;
+  padding:3px 6px;
+  border:1px solid #a23634;
+  background:#fff0cf;
+  color:#982b2a;
+  font:900 12px/1.2 var(--sans);
+  letter-spacing:.06em;
+  transform:rotate(-4deg);
+}
+.result-name-line .new-tag[hidden] { display:none!important; }

@@ -139,7 +139,7 @@ if(!archive){
     setTimeout(()=>{sound('complete');showToast('48色コンプリート！ おめでとうございます ✦')},900);
   }
 }
-$('result-rarity').textContent=p.rarity;$('result-rarity').dataset.rarity=p.rarity;$('result-topline').textContent='COLLECTION PREVIEW';$('result-topline').hidden=!archive;$('new-tag').textContent=isNew?'NEW!':archive?'':'DUPLICATE';$('new-tag').classList.toggle('duplicate',!isNew);$('result-code').textContent=`No.${String(p.number).padStart(2,'0')}`;$('result-title').textContent=p.name;$('result-item-count').textContent=`累計 ${count}個`; $('result-rarity-label').textContent=rarityNames[p.rarity];$('result-rarity-label').hidden=!archive;$('again-button').style.display=archive?'none':'';$('result-catalog').textContent=archive?'閉じる':'図鑑をみる';setYarnColor(p);render3D(p);$('result-close').focus({preventScroll:true})}
+$('result-rarity').textContent=p.rarity;$('result-rarity').dataset.rarity=p.rarity;$('result-topline').textContent='COLLECTION PREVIEW';$('result-topline').hidden=!archive;$('new-tag').textContent='NEW!';$('new-tag').hidden=!isNew;$('result-code').textContent=`No.${String(p.number).padStart(2,'0')}`;$('result-title').textContent=p.name;$('result-item-count').textContent=`累計 ${count}個`; $('result-rarity-label').textContent=rarityNames[p.rarity];$('result-rarity-label').hidden=!archive;$('again-button').style.display=archive?'none':'';$('result-catalog').textContent=archive?'閉じる':'図鑑をみる';setYarnColor(p);render3D(p);$('result-close').focus({preventScroll:true})}
 function showCapsule(){
   const card=$('capsule-card');
   // Capsule color is drawn independently of the prize rarity.
