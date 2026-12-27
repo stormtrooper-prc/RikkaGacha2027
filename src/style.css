@@ -705,3 +705,33 @@ footer,.top-actions button,.pull-hint,.confirm-card p,.result-actions button{
   transform:rotate(-4deg);
 }
 .result-name-line .new-tag[hidden] { display:none!important; }
+
+/* Keep the collection count on the same line as the header button. */
+.top-actions { flex-shrink:0; }
+.top-actions .catalog-open {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  white-space:nowrap;
+  flex-shrink:0;
+  line-height:1;
+}
+.top-actions .catalog-open b {
+  display:inline-block;
+  margin:0;
+  font-size:12px;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:480px) {
+  .topbar { gap:8px; }
+  .brand { min-width:0;gap:8px; }
+  .brand-mark { flex-shrink:0; }
+  .brand small { font-size:8px;letter-spacing:.02em; }
+  .top-actions .catalog-open { padding:0 7px;gap:4px; }
+}
+@media(max-width:350px) {
+  .brand small { display:none; }
+  .top-actions .catalog-open { gap:3px;padding:0 5px; }
+}
