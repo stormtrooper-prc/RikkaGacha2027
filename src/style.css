@@ -547,3 +547,37 @@ footer,.top-actions button,.pull-hint,.confirm-card p,.result-actions button{
 .capsule-card h2,.confirm-card h2 {
   font-family:var(--serif);font-weight:700;
 }
+
+/* Catalog cards reserve separate space for the name and owned count. */
+.item-card {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto 64px minmax(3em,1fr) 18px;
+  align-items:center;
+  min-width:0;
+  min-height:164px;
+  padding:8px 6px 6px;
+}
+.item-card .item-head { min-width:0; }
+.item-card .spool-thumbnail { align-self:center;justify-self:center;margin:0; }
+.item-card .item-name {
+  position:static;
+  min-width:0;
+  min-height:0;
+  margin:3px 0;
+  padding:0 1px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-align:center;
+}
+.item-card .item-count {
+  position:static;
+  justify-self:end;
+  align-self:end;
+  line-height:1.2;
+  margin:0;
+}
+@media(max-width:760px) {
+  .item-card { padding:7px 4px 5px; }
+}
