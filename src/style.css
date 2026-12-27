@@ -442,3 +442,8 @@ footer{color:#494d62}
   .catalog-filters{letter-spacing:0;font-size:6px}
   .capsule-card{padding-left:18px;padding-right:18px}
 }
+
+/* Stack the item preview above the collection without closing the list. */
+#catalog-modal,#capsule-modal{z-index:20}
+#result-modal{z-index:30}
+#reset-modal{z-index:40}
