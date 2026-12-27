@@ -735,3 +735,18 @@ footer,.top-actions button,.pull-hint,.confirm-card p,.result-actions button{
   .brand small { display:none; }
   .top-actions .catalog-open { gap:3px;padding:0 5px; }
 }
+
+/* Product page link */
+footer { align-items:center; gap:12px; flex-wrap:wrap; }
+.product-link {
+  color:var(--navy, #203765);
+  font:700 13px/1.5 var(--sans);
+  letter-spacing:.02em;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.product-link:hover { color:#a52f40; }
+.product-link:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+@media(max-width:480px) {
+  footer { flex-direction:column; align-items:flex-start; }
+}
