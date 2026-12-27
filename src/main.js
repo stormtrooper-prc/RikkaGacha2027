@@ -41,16 +41,16 @@ const colorNotes = [
   "Sleeping Beauty｜眠れる森の美女。長い眠りにつく姫の物語。",
   "Maleficent｜邪悪な、害をなす。幻想的な響きの英語。",
   "Grape｜ぶどう。房になった熟した果実を思わせる名前。",
-  "Thistle｜あざみ。とげのある葉と花を持つ植物。",
+  "Thistle｜あざみ。赤紫色の花を咲かせる植物。",
   "Lilac｜ライラック。淡い紫の花を咲かせる低木。",
   "Amethyst｜アメジスト。紫色の水晶の一種。",
-  "Darling Lilac｜愛しいライラック。花の名に親しみを添えた表現。",
+  "Darling Lilac｜愛しいライラック。淡い紫の花を思わせる、柔らかな色合い。",
   "Winter Mist｜冬の霧。冷たい朝の淡いかすみを思わせる名前。",
   "Grey Ghost｜灰色の幽霊。淡く静かな気配を連想させる名前。",
   "Ironwood｜鉄木。硬い木材を持つさまざまな樹木の呼び名。",
   "Silver Fox｜銀狐。銀色を帯びた毛並みのキツネ。",
   "Kaleidoscope｜万華鏡。鏡と色片が織りなす模様が、回すたびに変化する。",
-  "Cardigans｜カーディガンの複数形。前開きのニット衣料の名。"
+  "Cardigans｜前開きのニット衣料。柔らかな色が幾重にも重なる、多彩な糸の表情。"
 ];
 const STORAGE_KEY = 'rikkagacha.save.v1';
 let products = [];
@@ -123,8 +123,6 @@ $('color-note').hidden=!archive;
 $('color-note-text').textContent=archive?(colorNotes[p.number-1]||'') : '';
 card.classList.remove('is-revealing');
 const effects=$('reveal-effects');effects.replaceChildren();
-$('reveal-message').textContent=({N:'獲得',R:'レアカラー獲得',SR:'スペシャルカラー獲得',SSR:'スーパーレア獲得'})[p.rarity];
-$('reveal-message').hidden=archive;
 if(!archive){
   const amount=state.shortFX?0:({N:8,R:20,SR:36,SSR:60})[p.rarity];
   for(let i=0;i<amount;i++){
@@ -141,7 +139,7 @@ if(!archive){
     setTimeout(()=>{sound('complete');showToast('48色コンプリート！ おめでとうございます ✦')},900);
   }
 }
-$('result-rarity').textContent=p.rarity;$('result-rarity').dataset.rarity=p.rarity;$('result-topline').textContent=archive?'COLLECTION PREVIEW':'CAPSULE OPENED';$('new-tag').textContent=isNew?'NEW!':archive?'':'DUPLICATE';$('new-tag').classList.toggle('duplicate',!isNew);$('result-code').textContent=`No.${String(p.number).padStart(2,'0')}`;$('result-title').textContent=p.name;$('result-item-count').textContent=`累計 ${count}個`; $('result-rarity-label').textContent=rarityNames[p.rarity];$('again-button').style.display=archive?'none':'';$('result-catalog').textContent=archive?'閉じる':'図鑑をみる';setYarnColor(p);render3D(p);$('result-close').focus({preventScroll:true})}
+$('result-rarity').textContent=p.rarity;$('result-rarity').dataset.rarity=p.rarity;$('result-topline').textContent='COLLECTION PREVIEW';$('result-topline').hidden=!archive;$('new-tag').textContent=isNew?'NEW!':archive?'':'DUPLICATE';$('new-tag').classList.toggle('duplicate',!isNew);$('result-code').textContent=`No.${String(p.number).padStart(2,'0')}`;$('result-title').textContent=p.name;$('result-item-count').textContent=`累計 ${count}個`; $('result-rarity-label').textContent=rarityNames[p.rarity];$('result-rarity-label').hidden=!archive;$('again-button').style.display=archive?'none':'';$('result-catalog').textContent=archive?'閉じる':'図鑑をみる';setYarnColor(p);render3D(p);$('result-close').focus({preventScroll:true})}
 function showCapsule(){
   const card=$('capsule-card');
   // Capsule color is drawn independently of the prize rarity.

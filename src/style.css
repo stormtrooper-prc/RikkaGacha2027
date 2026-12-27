@@ -658,3 +658,6 @@ footer,.top-actions button,.pull-hint,.confirm-card p,.result-actions button{
   font-weight:600;
   color:var(--read-muted);
 }
+
+/* Hide labels that do not apply to the current result view. */
+.result-card [hidden]{display:none!important}
